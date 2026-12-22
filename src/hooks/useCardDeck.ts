@@ -24,30 +24,38 @@ export function useCardDeck<T extends HTMLElement>() {
     let active = false;
     let tops: number[] = [];
     let peek = MAX_PEEK;
-    let frame = 0;
     let disposed = false;
     let listHeight = list.offsetHeight;
 
-    // How far each card is covered by the next one, 0 to 1.
+    // The deck moves only each card's own layer (transform and a shade), written
+    // straight to the elements so scrolling never restyles the scenes inside.
+    const layers = slots.map((slot) => slot.firstElementChild as HTMLElement);
+    const shades = layers.map((layer) => {
+      const shade = document.createElement("div");
+      shade.setAttribute("aria-hidden", "true");
+      shade.dataset.shade = "";
+      layer.appendChild(shade);
+      return shade;
+    });
+
+    // How far each card is covered by the next one, 0 to 1, eased at both ends.
     const paint = () => {
-      frame = 0;
       if (!active) return;
       const rects = slots.map((slot) => slot.getBoundingClientRect());
       const cover = rects.map((rect, i) => {
         if (i === slots.length - 1) return 0;
-        const travel = rect.height - peek;
         const gone = tops[i] + rect.height - rects[i + 1].top;
-        return Math.min(1, Math.max(0, gone / travel));
+        const t = Math.min(1, Math.max(0, gone / (rect.height - peek)));
+        return t * t * (3 - 2 * t);
       });
       let depth = 0;
       for (let i = slots.length - 1; i >= 0; i--) {
         depth += cover[i];
-        slots[i].style.setProperty("--depth", depth.toFixed(3));
-        slots[i].dataset.covered = String(cover[i] > 0.95);
+        layers[i].style.transform = `translateZ(0) scale(${(1 - depth * 0.025).toFixed(4)})`;
+        shades[i].style.opacity = Math.min(0.6, depth * 0.3).toFixed(3);
+        const covered = String(cover[i] > 0.6);
+        if (slots[i].dataset.covered !== covered) slots[i].dataset.covered = covered;
       }
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
     };
 
     const setup = () => {
@@ -76,9 +84,10 @@ export function useCardDeck<T extends HTMLElement>() {
         list.style.removeProperty("--card-h");
         slots.forEach((slot) => {
           slot.style.removeProperty("--top");
-          slot.style.removeProperty("--depth");
           delete slot.dataset.covered;
         });
+        layers.forEach((layer) => layer.style.removeProperty("transform"));
+        shades.forEach((shade) => shade.style.removeProperty("opacity"));
       }
 
       // Later pinned sections must recompute their positions when the height moves.
@@ -108,16 +117,17 @@ export function useCardDeck<T extends HTMLElement>() {
     resize.observe(list);
     document.fonts?.ready.then(setup);
     window.addEventListener("resize", setup);
-    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("scroll", paint, { passive: true });
     reduced.addEventListener("change", setup);
     list.addEventListener("focusin", onFocus);
 
     return () => {
       disposed = true;
-      cancelAnimationFrame(frame);
+      shades.forEach((shade) => shade.remove());
+      layers.forEach((layer) => layer.style.removeProperty("transform"));
       resize.disconnect();
       window.removeEventListener("resize", setup);
-      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("scroll", paint);
       reduced.removeEventListener("change", setup);
       list.removeEventListener("focusin", onFocus);
       delete list.dataset.deck;
