@@ -105,6 +105,20 @@ a, button {
   html { scroll-behavior: auto; }
 }
 
+@media (max-width: 768px) {
+  html, *, *::before, *::after {
+    cursor: auto !important;
+  }
+
+  .outline-text {
+    -webkit-text-stroke: 1px currentColor;
+  }
+
+  .section-label {
+    font-size: 12px;
+  }
+}
+
 /* Experience timeline: one row on wide screens, stacked on narrow ones */
 .exp-timeline {
   display: grid;

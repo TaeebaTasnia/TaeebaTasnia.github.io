@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useBreakpoint } from "@/hooks/useBreakpoint";
 
 const SKILL_GROUPS = [
   {
@@ -79,6 +80,7 @@ function SkillCard({
   index: number;
   visible: boolean;
 }) {
+  const { isMobile } = useBreakpoint();
   const [hovered, setHovered] = useState(false);
   const delay = 0.15 + index * 0.08;
 
@@ -153,10 +155,10 @@ function SkillCard({
               border: `1px solid ${hovered ? "rgba(244,241,235,0.50)" : "rgba(244,241,235,0.22)"}`,
               borderRadius: 2,
               padding: "6px 13px",
-              lineHeight: 1,
+              lineHeight: isMobile ? 1.4 : 1,
               boxShadow: hovered ? "0 0 8px rgba(244,241,235,0.08)" : "none",
               transition: "color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease",
-              whiteSpace: "nowrap",
+              whiteSpace: isMobile ? "normal" : "nowrap",
             }}
           >
             {skill}
@@ -168,6 +170,7 @@ function SkillCard({
 }
 
 export default function Skills() {
+  const { isMobile, isTablet } = useBreakpoint();
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -246,7 +249,7 @@ export default function Skills() {
         {/* 3-column grid */}
         <div style={{
           display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
+          gridTemplateColumns: isMobile ? "minmax(0, 1fr)" : isTablet ? "repeat(2, 1fr)" : "repeat(3, 1fr)",
           gap: 16,
         }}>
           {SKILL_GROUPS.map((g, i) => (

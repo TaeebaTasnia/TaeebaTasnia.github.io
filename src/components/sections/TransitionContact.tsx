@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useBreakpoint } from "@/hooks/useBreakpoint";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -120,6 +121,7 @@ function LinkRow({ items }: { items: { label: string; href: string }[] }) {
 
 // ── Shoktikonna: plain scrolling section, no sticky ──────────────────────────
 function ShoktikonnaPart() {
+  const { isMobile } = useBreakpoint();
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -170,8 +172,8 @@ function ShoktikonnaPart() {
       </div>
 
       <div style={{
-        display: "grid", gridTemplateColumns: "1fr 1.5fr",
-        gap: "clamp(40px, 6vw, 100px)", alignItems: "start",
+        display: "grid", gridTemplateColumns: isMobile ? "minmax(0, 1fr)" : "1fr 1.5fr",
+        gap: isMobile ? "clamp(24px, 5vw, 40px)" : "clamp(40px, 6vw, 100px)", alignItems: "start",
         opacity: visible ? 1 : 0,
         transform: visible ? "none" : "translateY(24px)",
         transition: "opacity 0.7s ease 0.5s, transform 0.7s ease 0.5s",
@@ -185,7 +187,7 @@ function ShoktikonnaPart() {
             { bottom: -12, left: -12, borderBottom: "2px solid #d7ef35", borderLeft: "2px solid #d7ef35" },
             { bottom: -12, right: -12, borderBottom: "2px solid #d7ef35", borderRight: "2px solid #d7ef35" },
           ].map((s, i) => (
-            <div key={i} style={{ position: "absolute", width: 28, height: 28, ...s }} />
+            <div key={i} style={{ position: "absolute", width: isMobile ? 16 : 28, height: isMobile ? 16 : 28, ...s }} />
           ))}
         </div>
 

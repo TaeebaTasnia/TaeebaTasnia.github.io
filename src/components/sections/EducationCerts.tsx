@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useBreakpoint } from "@/hooks/useBreakpoint";
 
 const CERTS = [
   { issuer: "IBM",      name: "Introduction to Agentic AI" },
@@ -261,6 +262,7 @@ function CertsCard({ visible }: { visible: boolean }) {
 }
 
 export default function EducationCerts() {
+  const { isMobile } = useBreakpoint();
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -329,7 +331,7 @@ export default function EducationCerts() {
         {/* Two-column grid */}
         <div style={{
           display: "grid",
-          gridTemplateColumns: "1fr 1.5fr",
+          gridTemplateColumns: isMobile ? "minmax(0, 1fr)" : "1fr 1.5fr",
           gap: "clamp(16px, 2vw, 28px)",
           alignItems: "start",
         }}>

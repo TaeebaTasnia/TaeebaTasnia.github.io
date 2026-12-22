@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useBreakpoint } from "@/hooks/useBreakpoint";
 
 const JOBS = [
   {
@@ -49,7 +50,8 @@ const JOBS = [
     location: "",
     current: true,
     bullets: [
-      "Working as a Forward Deployed Engineer, building automation and AI solutions with business teams.",
+      "Working in the freight forwarding department as a Forward Deployed Engineer, alongside client-facing teams to understand how their work actually gets done.",
+      "Turning those client-facing processes into automation and AI solutions.",
     ],
   },
 ];
@@ -80,6 +82,7 @@ function DotGrid({ visible }: { visible: boolean }) {
 }
 
 function JobCard({ job, index, visible }: { job: typeof JOBS[0]; index: number; visible: boolean }) {
+  const { isMobile } = useBreakpoint();
   const [hovered, setHovered] = useState(false);
   const delay = 0.5 + index * 0.2;
 
@@ -119,8 +122,8 @@ function JobCard({ job, index, visible }: { job: typeof JOBS[0]; index: number; 
 
       {/* ── Header bar ── */}
       <div style={{
-        display: "flex", justifyContent: "space-between", alignItems: "center",
-        padding: "18px 32px",
+        display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12,
+        padding: isMobile ? "14px 16px" : "18px 32px",
         borderBottom: `1px solid ${hovered ? "rgba(244,241,235,0.55)" : "rgba(244,241,235,0.18)"}`,
         background: hovered ? "rgba(215,239,53,0.07)" : "rgba(215,239,53,0.03)",
         transition: "background 0.25s ease, border-color 0.25s ease",
@@ -153,13 +156,15 @@ function JobCard({ job, index, visible }: { job: typeof JOBS[0]; index: number; 
           color: "#F4F1EB",
           border: "1px solid rgba(215,239,53,0.45)",
           padding: "4px 14px",
+          flexShrink: 0,
+          whiteSpace: "nowrap",
         }}>
           {job.type}
         </span>
       </div>
 
       {/* ── Body ── */}
-      <div style={{ padding: "28px 32px 34px" }}>
+      <div style={{ padding: isMobile ? "20px 16px 24px" : "28px 32px 34px" }}>
         {/* Title */}
         <div style={{
           fontFamily: "JetBrains Mono, monospace",
@@ -238,6 +243,7 @@ function JobCard({ job, index, visible }: { job: typeof JOBS[0]; index: number; 
 }
 
 export default function Experience() {
+  const { isMobile } = useBreakpoint();
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -273,7 +279,7 @@ export default function Experience() {
         </div>
 
         {/* ── Timeline ── */}
-        <div style={{ position: "relative", marginBottom: "8vh" }}>
+        <div style={{ position: "relative", marginBottom: "8vh", display: isMobile ? "none" : undefined }}>
           <div className="exp-timeline-line" style={{
             position: "absolute", top: 9, left: 0, right: 0,
             height: 1, background: "rgba(215,239,53,0.10)", overflow: "hidden",

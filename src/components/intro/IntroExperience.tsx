@@ -197,7 +197,7 @@ export default function IntroExperience() {
           ref={playRowRef}
           style={{
             position: "absolute",
-            top: "calc(50% - min(300px, 37vmin) - 56px)",
+            top: "max(72px, calc(50% - min(300px, 37vmin) - 56px))",
             left: 0,
             right: 0,
             display: "flex",

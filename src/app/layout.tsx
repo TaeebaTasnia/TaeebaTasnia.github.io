@@ -42,11 +42,14 @@ export default function RootLayout({
       </head>
       <body style={{ backgroundColor: "#F4F1EB", color: "#111111" }}>
         {children}
-        <Script id="sw-register" strategy="afterInteractive">{`
-          if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('/sw.js');
-          }
-        `}</Script>
+        {/* Production only: in dev the worker would cache unhashed build chunks. */}
+        {process.env.NODE_ENV === "production" && (
+          <Script id="sw-register" strategy="afterInteractive">{`
+            if ('serviceWorker' in navigator) {
+              navigator.serviceWorker.register('/sw.js').then((reg) => reg.update());
+            }
+          `}</Script>
+        )}
       </body>
     </html>
   );

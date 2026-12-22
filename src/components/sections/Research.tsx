@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useBreakpoint } from "@/hooks/useBreakpoint";
 
 const TAGS = ["BIAS DETECTION", "LLMS", "NLP", "BENGALI NLP", "FAIRNESS", "BENCHMARKING"];
 
@@ -96,6 +97,7 @@ function ZoomableImage({
   objectFit?: "contain" | "cover";
   objectPosition?: string;
 }) {
+  const { isTablet } = useBreakpoint();
   const [hovered, setHovered] = useState(false);
   const [lightbox, setLightbox] = useState(false);
 
@@ -110,7 +112,9 @@ function ZoomableImage({
           borderRadius: 4,
           overflow: "hidden",
           background: "#ffffff",
-          height,
+          // phones and tablets: scale with the width instead of the fixed desktop height
+          height: isTablet ? "auto" : height,
+          aspectRatio: isTablet ? "16 / 9" : undefined,
           cursor: "zoom-in",
           flexShrink: 0,
           transition: "transform 0.25s ease, box-shadow 0.25s ease",
@@ -165,6 +169,7 @@ function ZoomableImage({
 }
 
 export default function Research() {
+  const { isMobile } = useBreakpoint();
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
   const [cardHovered, setCardHovered] = useState(false);
@@ -238,7 +243,7 @@ export default function Research() {
           onMouseLeave={() => setCardHovered(false)}
           style={{
             display: "grid",
-            gridTemplateColumns: "1fr 1fr",
+            gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
             gap: "clamp(24px, 3vw, 48px)",
             background: cardHovered ? "#111111" : "#0d0d0d",
             border: `1px solid ${cardHovered ? "rgba(215,239,53,0.40)" : "rgba(244,241,235,0.08)"}`,

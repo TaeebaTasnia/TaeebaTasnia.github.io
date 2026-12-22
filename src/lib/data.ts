@@ -9,7 +9,7 @@ export const personal = {
   location: "Dhaka, Bangladesh",
   email: "taeebatasnia2001@gmail.com",
   phone: "+8801318961228",
-  github: "https://github.com/Taeeba-Tasnia",
+  github: "https://github.com/TaeebaTasnia",
   linkedin: "https://linkedin.com/in/taeeba-tasnia",
   photo: "/images/taeeba.png",
 };
@@ -27,7 +27,8 @@ export const experience = [
     period: "October 2026 – Present",
     location: "",
     bullets: [
-      "Working as a Forward Deployed Engineer, building automation and AI solutions with business teams.",
+      "Working in the freight forwarding department as a Forward Deployed Engineer, alongside client-facing teams to understand how their work actually gets done.",
+      "Turning those client-facing processes into automation and AI solutions.",
     ],
   },
   {

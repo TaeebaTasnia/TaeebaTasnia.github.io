@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useBreakpoint } from "@/hooks/useBreakpoint";
 import Image from "next/image";
 import { personal } from "@/lib/data";
 
 const BIO =
-  "Engineer and product person by turns. Currently working as a Forward Deployed Engineer at MGH Group, building automation and AI solutions with business teams. Before that, I built AI/ML for a telecom copilot at CloudlyAI, working across hybrid RAG pipelines, multi-LLM orchestration, and 3GPP/O-RAN knowledge modeling.\n\nPrior to that, I spent months coordinating cross-functional releases, vendors, and the occasional stakeholder meeting that could've been an email.";
+  "Engineer and product person by turns. Currently a Forward Deployed Engineer in freight forwarding at MGH Group, learning how client-facing work gets done and then automating it. Before that, I built AI/ML for a telecom copilot at CloudlyAI, working across hybrid RAG pipelines, multi-LLM orchestration, and 3GPP/O-RAN knowledge modeling.\n\nPrior to that, I spent months coordinating cross-functional releases, vendors, and the occasional stakeholder meeting that could've been an email.";
 
 const STATS = [
   { label: "Projects Built", value: "06", desc: "Applied + academic" },
@@ -66,6 +67,7 @@ function DotGrid({ visible }: { visible: boolean }) {
 }
 
 export default function HomeSection() {
+  const { isMobile, isTablet } = useBreakpoint();
   const sectionRef = useRef<HTMLElement>(null);
 
   // Phase states
@@ -117,7 +119,7 @@ export default function HomeSection() {
         background: "#080808",
         color: "#F4F1EB",
         minHeight: "100vh",
-        padding: "12vh 5vw 12vh",
+        padding: isMobile ? "14vh 5vw 8vh" : "12vh 5vw 12vh",
         position: "relative",
         overflow: "hidden",
       }}
@@ -129,8 +131,8 @@ export default function HomeSection() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "55fr 45fr",
-          gap: "6vw",
+          gridTemplateColumns: isMobile ? "1fr" : "55fr 45fr",
+          gap: isMobile ? "6vh" : "6vw",
           alignItems: "stretch",
           position: "relative",
           zIndex: 1,
@@ -270,7 +272,7 @@ export default function HomeSection() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
+              gridTemplateColumns: isMobile ? "1fr" : isTablet ? "repeat(2, 1fr)" : "repeat(3, 1fr)",
               gap: 1,
               marginTop: "2vh",
               borderTop: "1px solid rgba(244,241,235,0.08)",
@@ -284,8 +286,11 @@ export default function HomeSection() {
               <div
                 key={s.label}
                 style={{
-                  padding: "0 20px 0 0",
-                  borderRight: i < STATS.length - 1
+                  padding: isMobile ? "0 0 16px 0" : "0 20px 0 0",
+                  borderRight: !isMobile && i < STATS.length - 1
+                    ? "1px solid rgba(244,241,235,0.08)"
+                    : "none",
+                  borderBottom: isMobile && i < STATS.length - 1
                     ? "1px solid rgba(244,241,235,0.08)"
                     : "none",
                   opacity: statsIn ? 1 : 0,
@@ -453,7 +458,7 @@ export default function HomeSection() {
               lineHeight: 1.8,
               margin: 0,
             }}>
-              Building hybrid RAG systems and multi-LLM architectures. Drawn to the overlap between AI engineering and product strategy, where technical decisions shape what actually ships.
+              Understanding client-facing processes in freight forwarding and automating them. Drawn to the overlap between AI engineering and product strategy, where technical decisions shape what actually ships.
             </p>
           </div>
 
