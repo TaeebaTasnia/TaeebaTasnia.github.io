@@ -1,0 +1,124 @@
+.bg {
+  position: absolute;
+  inset: 0;
+  background: #eaeaf2;
+  color: #22232b;
+  line-height: 1.35;
+}
+
+.axis {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #b9bac8;
+}
+
+.dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  opacity: 0.22;
+  animation: drift 5s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.card,
+.heading,
+.sub,
+.dial,
+.signal {
+  position: absolute;
+}
+
+.card {
+  left: 32px;
+  top: 32px;
+  width: 576px;
+  height: 500px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.93);
+  box-shadow: 0 18px 40px rgba(40, 40, 70, 0.16);
+}
+
+.heading {
+  left: 56px;
+  top: 62px;
+  width: 340px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sub {
+  left: 56px;
+  top: 150px;
+  font-size: 16px;
+  color: #55576a;
+}
+
+.dial {
+  left: 430px;
+  top: 56px;
+  width: 150px;
+  height: 150px;
+}
+
+.arc {
+  stroke-dasharray: 377;
+  stroke-dashoffset: 38;
+  animation: arc 9s ease infinite both;
+}
+
+@keyframes arc {
+  0% { stroke-dashoffset: 377; }
+  30%, 92% { stroke-dashoffset: 38; }
+  100% { stroke-dashoffset: 377; }
+}
+
+.signal { left: 56px; }
+.s0 { top: 250px; }
+.s1 { top: 338px; }
+.s2 { top: 426px; }
+
+.label {
+  height: 30px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.bar {
+  height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #008bfb, #ff0052);
+  transform-origin: left;
+  animation: grow 9s ease infinite both;
+}
+
+.s0 .bar { width: 528px; }
+.s1 .bar { width: 430px; }
+.s2 .bar { width: 340px; }
+
+@keyframes grow {
+  0% { transform: scaleX(0); }
+  22%, 92% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+:global([data-narrow="true"]) .card { left: 12px; top: 14px; width: 336px; height: 472px; }
+:global([data-narrow="true"]) .heading { left: 30px; top: 36px; width: 190px; font-size: 25px; }
+:global([data-narrow="true"]) .dial { left: 230px; top: 32px; width: 104px; height: 104px; }
+:global([data-narrow="true"]) .sub { left: 30px; top: 150px; font-size: 15px; }
+:global([data-narrow="true"]) .signal { left: 30px; }
+:global([data-narrow="true"]) .s0 { top: 204px; }
+:global([data-narrow="true"]) .s1 { top: 296px; }
+:global([data-narrow="true"]) .s2 { top: 388px; }
+:global([data-narrow="true"]) .s0 .bar { width: 300px; }
+:global([data-narrow="true"]) .s1 .bar { width: 244px; }
+:global([data-narrow="true"]) .s2 .bar { width: 194px; }

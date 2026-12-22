@@ -29,16 +29,27 @@ const JOBS = [
     ],
   },
   {
-    date: "Mar 2026 – Present",
+    date: "Mar 2026 – Sep 2026",
     title: "Software Engineering Intern (AI/ML)",
     type: "Internship",
     company: "CloudlyAI",
     location: "",
-    current: true,
+    current: false,
     bullets: [
       "Engineered components of CloudlyNet — implemented multi-LLM/BYO-LLM architecture, Copilot orchestration, format and label classifier agents, and output-format controls.",
       "Rebuilt the RAG retrieval layer from 0% recall into a hybrid BM25 + semantic search pipeline with Reciprocal Rank Fusion, reaching 41% Recall@5 and 47% MRR on a 20-query benchmark.",
       "Analyzed 3GPP and O-RAN telecom specifications into the knowledge base; strengthened governance via MCP response standardization, guardrails, and data modeling for reusable retrieval.",
+    ],
+  },
+  {
+    date: "Oct 2026 – Present",
+    title: "Management Trainee – FDE",
+    type: "Full-time",
+    company: "MGH Group",
+    location: "",
+    current: true,
+    bullets: [
+      "Working as a Forward Deployed Engineer, building automation and AI solutions with business teams.",
     ],
   },
 ];
@@ -239,11 +250,6 @@ export default function Experience() {
     return () => obs.disconnect();
   }, []);
 
-  const timelineItems = [
-    ...JOBS.map(j => ({ label: j.company, role: j.title, date: j.date, ghost: false })),
-    { label: "", role: "next: AI/ML or product role", date: "", ghost: true },
-  ];
-
   return (
     <section ref={sectionRef} id="experience" style={{
       background: "#080808", color: "#F4F1EB",
@@ -268,7 +274,7 @@ export default function Experience() {
 
         {/* ── Timeline ── */}
         <div style={{ position: "relative", marginBottom: "8vh" }}>
-          <div style={{
+          <div className="exp-timeline-line" style={{
             position: "absolute", top: 9, left: 0, right: 0,
             height: 1, background: "rgba(215,239,53,0.10)", overflow: "hidden",
           }}>
@@ -281,11 +287,11 @@ export default function Experience() {
             }} />
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: `repeat(${timelineItems.length}, 1fr)` }}>
-            {timelineItems.map((item, i) => {
+          <div className="exp-timeline">
+            {JOBS.map((item, i) => {
               const d = 0.4 + i * 0.16;
               return (
-                <div key={i} style={{
+                <div key={item.company} style={{
                   paddingRight: 24,
                   opacity: visible ? 1 : 0,
                   transform: visible ? "translateY(0)" : "translateY(16px)",
@@ -294,37 +300,25 @@ export default function Experience() {
                   <div style={{ marginBottom: 20, position: "relative", zIndex: 2 }}>
                     <div style={{
                       width: 14, height: 14,
-                      background: item.ghost ? "transparent" : "#d7ef35",
-                      border: item.ghost ? "2px solid rgba(215,239,53,0.40)" : "none",
+                      background: "#d7ef35",
                       transform: "rotate(45deg)",
                     }} />
                   </div>
 
-                  {item.ghost ? (
-                    <div style={{
-                      fontFamily: "JetBrains Mono, monospace",
-                      fontSize: "clamp(15px, 1.3vw, 17px)",
-                      color: "rgba(244,241,235,0.50)",
-                      lineHeight: 1.7,
-                    }}>
-                      <span style={{ color: "rgba(215,239,53,0.40)" }}>{">"}</span>{" "}{item.role}
+                  <div style={{ fontFamily: "JetBrains Mono, monospace" }}>
+                    <div style={{ display: "flex", gap: 8, alignItems: "baseline", marginBottom: 7 }}>
+                      <span style={{ color: "#d7ef35", fontSize: 16 }}>{">"}</span>
+                      <span style={{ fontWeight: 700, fontSize: "clamp(18px, 1.7vw, 22px)", color: "#F4F1EB" }}>
+                        {item.company}
+                      </span>
                     </div>
-                  ) : (
-                    <div style={{ fontFamily: "JetBrains Mono, monospace" }}>
-                      <div style={{ display: "flex", gap: 8, alignItems: "baseline", marginBottom: 7 }}>
-                        <span style={{ color: "#d7ef35", fontSize: 16 }}>{">"}</span>
-                        <span style={{ fontWeight: 700, fontSize: "clamp(18px, 1.7vw, 22px)", color: "#F4F1EB" }}>
-                          {item.label}
-                        </span>
-                      </div>
-                      <div style={{ paddingLeft: 24, fontSize: "clamp(14px, 1.2vw, 16px)", color: "#F4F1EB", marginBottom: 5, lineHeight: 1.5 }}>
-                        <span style={{ color: "rgba(215,239,53,0.55)", marginRight: 8 }}>·</span>{item.role}
-                      </div>
-                      <div style={{ paddingLeft: 24, fontSize: "clamp(13px, 1.05vw, 15px)", color: "rgba(215,239,53,0.80)" }}>
-                        <span style={{ color: "rgba(215,239,53,0.55)", marginRight: 8 }}>·</span>{item.date}
-                      </div>
+                    <div style={{ paddingLeft: 24, fontSize: "clamp(14px, 1.2vw, 16px)", color: "#F4F1EB", marginBottom: 5, lineHeight: 1.5 }}>
+                      <span style={{ color: "rgba(215,239,53,0.55)", marginRight: 8 }}>·</span>{item.title}
                     </div>
-                  )}
+                    <div style={{ paddingLeft: 24, fontSize: "clamp(13px, 1.05vw, 15px)", color: "rgba(215,239,53,0.80)" }}>
+                      <span style={{ color: "rgba(215,239,53,0.55)", marginRight: 8 }}>·</span>{item.date}
+                    </div>
+                  </div>
                 </div>
               );
             })}

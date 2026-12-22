@@ -1,0 +1,140 @@
+.bg {
+  position: absolute;
+  inset: 0;
+  background: #0b1530;
+  color: #fff;
+  line-height: 1.35;
+}
+
+.rain {
+  position: absolute;
+  top: -600px;
+  width: 14px;
+  font: 13px/22px "JetBrains Mono", monospace;
+  word-break: break-all;
+  color: #3b82f6;
+  opacity: 0.28;
+  animation: fall 12s linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(600px); }
+}
+
+.card,
+.badge,
+.algo {
+  position: absolute;
+}
+
+.card {
+  box-sizing: border-box;
+  left: 40px;
+  top: 64px;
+  width: 350px;
+  height: 430px;
+  padding: 28px;
+  border-radius: 16px;
+  background: #fff;
+  color: #0f172a;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.cardTitle { font-size: 22px; font-weight: 700; color: #2563eb; }
+.cardNote { font-size: 13px; color: #64748b; }
+.field { margin-top: 14px !important; }
+.label { font-size: 13px; color: #64748b; }
+.value { position: relative; height: 28px; }
+
+.plain,
+.cipher {
+  position: absolute;
+  left: 0;
+  white-space: nowrap;
+}
+
+.plain {
+  top: 2px;
+  font-size: 19px;
+  font-weight: 600;
+  animation: plain 9s ease infinite;
+}
+
+.cipher {
+  top: 3px;
+  font: 17px "JetBrains Mono", monospace;
+  color: #2563eb;
+  opacity: 0;
+  animation: cipher 9s ease infinite;
+}
+
+/* One fades out before the other fades in, so the two never overlap. */
+@keyframes plain {
+  0%, 30%, 80%, 100% { opacity: 1; }
+  35%, 75% { opacity: 0; }
+}
+
+@keyframes cipher {
+  0%, 35%, 75%, 100% { opacity: 0; }
+  40%, 70% { opacity: 1; }
+}
+
+.badge {
+  left: 424px;
+  top: 180px;
+  width: 170px;
+  height: 170px;
+}
+
+.ring,
+.disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.ring {
+  border: 2px solid #3b82f6;
+  animation: ring 3s ease-out infinite;
+}
+
+@keyframes ring {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.disc { background: #2563eb; }
+
+.lock {
+  position: absolute;
+  left: 23.5%;
+  top: 16.5%;
+  width: 53%;
+  height: 65%;
+  overflow: visible;
+}
+
+.shackle {
+  transform-origin: 50% 100%;
+  animation: shackle 9s ease infinite;
+}
+
+@keyframes shackle {
+  0%, 30%, 80%, 100% { transform: translateY(-10px); }
+  40%, 70% { transform: none; }
+}
+
+.algo {
+  left: 424px;
+  top: 374px;
+  width: 170px;
+  text-align: center;
+}
+
+.algoName { font-size: 24px; font-weight: 700; }
+.algoNote { font-size: 15px; color: #93c5fd; }
+
+:global([data-narrow="true"]) .card { left: 20px; top: 16px; width: 320px; height: 342px; padding: 18px 24px; }
+:global([data-narrow="true"]) .field { margin-top: 8px !important; }
+:global([data-narrow="true"]) .badge { left: 40px; top: 376px; width: 108px; height: 108px; }
+:global([data-narrow="true"]) .algo { left: 168px; top: 404px; }

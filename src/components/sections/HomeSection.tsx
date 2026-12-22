@@ -5,7 +5,7 @@ import Image from "next/image";
 import { personal } from "@/lib/data";
 
 const BIO =
-  "Engineer and product person by turns. Currently building AI/ML for a telecom copilot at CloudlyAI, working across hybrid RAG pipelines, multi-LLM orchestration, and 3GPP/O-RAN knowledge modeling.\n\nPrior to that, I spent months coordinating cross-functional releases, vendors, and the occasional stakeholder meeting that could've been an email.";
+  "Engineer and product person by turns. Currently working as a Forward Deployed Engineer at MGH Group, building automation and AI solutions with business teams. Before that, I built AI/ML for a telecom copilot at CloudlyAI, working across hybrid RAG pipelines, multi-LLM orchestration, and 3GPP/O-RAN knowledge modeling.\n\nPrior to that, I spent months coordinating cross-functional releases, vendors, and the occasional stakeholder meeting that could've been an email.";
 
 const STATS = [
   { label: "Projects Built", value: "06", desc: "Applied + academic" },

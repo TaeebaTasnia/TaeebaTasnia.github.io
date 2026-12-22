@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { projects } from "@/lib/data";
+import SceneFrame from "@/components/project-scenes/SceneFrame";
+import styles from "@/components/project-scenes/scenes.module.css";
 
 // ── Background dot grid ───────────────────────────────────────────────────
 function DotGrid({ visible }: { visible: boolean }) {
@@ -30,116 +31,28 @@ function DotGrid({ visible }: { visible: boolean }) {
   }} />;
 }
 
-// ── Left visual panel — real image if provided, else pixel placeholder ───────
-function ProjectVisual({ name, image, index, hovered }: { name: string; image?: string | null; index: number; hovered: boolean }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  // Draw a denser dot grid for the visual panel
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const dpr = window.devicePixelRatio || 1;
-    const W = canvas.offsetWidth, H = canvas.offsetHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    const ctx = canvas.getContext("2d")!;
-    ctx.scale(dpr, dpr);
-    const sp = 16;
-    for (let r = 0; r <= Math.ceil(H / sp) + 1; r++)
-      for (let c = 0; c <= Math.ceil(W / sp) + 1; c++) {
-        const x = c * sp + (r % 2) * (sp / 2), y = r * sp;
-        const seed = Math.sin(r * 53 + c * 29 + index * 7) * 0.5 + 0.5;
-        const alpha = seed * 0.22 + 0.05;
-        ctx.beginPath(); ctx.arc(x, y, 1.3, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(215,239,53,${alpha})`; ctx.fill();
-      }
-  }, [index]);
-
-  const num = String(index + 1).padStart(2, "0");
-
+// ── Left visual panel — the project's own full-bleed scene ───────────────
+function ProjectVisual({ id, name, image }: { id: string; name: string; image?: string | null }) {
   return (
-    <div style={{
-      position: "relative",
-      width: "100%", height: "100%",
-      background: "#080808",
-      overflow: "hidden",
-      display: "flex", alignItems: "center", justifyContent: "center",
-      minHeight: 280,
-    }}>
-      <canvas ref={canvasRef} style={{
-        position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none",
-        opacity: hovered ? 0.9 : 0.6, transition: "opacity 0.3s ease",
-      }} />
-
-      {/* Real screenshot — shown on top of dot grid when provided */}
-      {image && (
-        <Image
-          src={image}
-          alt={name}
-          fill
-          unoptimized
-          style={{
-            objectFit: "cover",
-            objectPosition: "top",
-            opacity: hovered ? 0.92 : 0.80,
-            transition: "opacity 0.3s ease",
-          }}
-        />
+    <div className={styles.visual}>
+      {image ? (
+        <SceneFrame id={id} name={name} image={image} />
+      ) : (
+        /* Project name — only when there is no image */
+        <div style={{
+          position: "absolute", inset: 0,
+          display: "flex", alignItems: "center", justifyContent: "center",
+          fontFamily: "JetBrains Mono, monospace",
+          fontWeight: 700,
+          fontSize: "clamp(2.5rem, 6vw, 7rem)",
+          color: "rgba(215,239,53,0.06)",
+          textTransform: "uppercase",
+          textAlign: "center",
+          padding: "0 20px",
+        }}>
+          {name}
+        </div>
       )}
-
-      {/* Ghost project name — only visible when no image */}
-      <div style={{ display: image ? "none" : undefined }}></div>
-      <div style={{
-        position: "absolute",
-        fontFamily: "JetBrains Mono, monospace",
-        fontWeight: 700,
-        fontSize: "clamp(2.5rem, 6vw, 7rem)",
-        color: "rgba(215,239,53,0.06)",
-        textTransform: "uppercase",
-        letterSpacing: "-0.02em",
-        textAlign: "center",
-        padding: "0 20px",
-        pointerEvents: "none",
-        userSelect: "none",
-        transform: hovered ? "scale(1.04)" : "scale(1)",
-        transition: "transform 0.4s ease",
-      }}>
-        {name}
-      </div>
-
-      {/* Project number — top left */}
-      <div style={{
-        position: "absolute", top: 20, left: 20,
-        fontFamily: "JetBrains Mono, monospace",
-        fontSize: "clamp(11px, 1vw, 13px)",
-        letterSpacing: "0.16em",
-        color: "rgba(215,239,53,0.55)",
-      }}>
-        {num} /
-      </div>
-
-      {/* Acid-yellow top glow line */}
-      <div style={{
-        position: "absolute", top: 0, left: 0, right: 0, height: 2,
-        background: hovered
-          ? "linear-gradient(to right, transparent, #d7ef35 40%, #d7ef35 60%, transparent)"
-          : "linear-gradient(to right, transparent, rgba(215,239,53,0.40) 40%, rgba(215,239,53,0.40) 60%, transparent)",
-        boxShadow: hovered ? "0 0 12px rgba(215,239,53,0.40)" : "none",
-        transition: "background 0.3s ease, box-shadow 0.3s ease",
-      }} />
-
-      {/* Corner L-brackets on visual panel */}
-      {[
-        { top: -1, left: -1, borderTop: "2px solid #d7ef35", borderLeft: "2px solid #d7ef35" },
-        { top: -1, right: -1, borderTop: "2px solid #d7ef35", borderRight: "2px solid #d7ef35" },
-        { bottom: -1, left: -1, borderBottom: "2px solid #d7ef35", borderLeft: "2px solid #d7ef35" },
-        { bottom: -1, right: -1, borderBottom: "2px solid #d7ef35", borderRight: "2px solid #d7ef35" },
-      ].map((s, i) => (
-        <div key={i} style={{
-          position: "absolute", width: 16, height: 16,
-          opacity: hovered ? 1 : 0.45,
-          transition: "opacity 0.3s ease",
-          ...s,
-        }} />
-      ))}
     </div>
   );
 }
@@ -155,11 +68,10 @@ function ProjectCard({ project, index, visible }: {
 
   return (
     <article
+      className={styles.card}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
         border: `2px solid ${hovered ? "rgba(215,239,53,0.70)" : "rgba(215,239,53,0.18)"}`,
         borderRadius: 0,
         overflow: "hidden",
@@ -172,20 +84,19 @@ function ProjectCard({ project, index, visible }: {
       }}
     >
       {/* ── Left: visual ── */}
-      <ProjectVisual name={project.name} image={project.image} index={index} hovered={hovered} />
+      <ProjectVisual id={project.id} name={project.name} image={project.image} />
 
       {/* ── Right: details ── */}
-      <div style={{
+      <div className={styles.details} style={{
+        "--edge": hovered ? "rgba(215,239,53,0.30)" : "rgba(215,239,53,0.10)",
         background: "#0b0b0b",
         backgroundImage: "radial-gradient(circle, rgba(215,239,53,0.05) 1px, transparent 1px)",
         backgroundSize: "18px 18px",
-        borderLeft: `1px solid ${hovered ? "rgba(215,239,53,0.30)" : "rgba(215,239,53,0.10)"}`,
         transition: "border-color 0.25s ease",
-        padding: "32px 36px 36px",
         display: "flex",
         flexDirection: "column",
         gap: 0,
-      }}>
+      } as React.CSSProperties}>
         {/* Project name */}
         <div style={{
           fontFamily: "JetBrains Mono, monospace",

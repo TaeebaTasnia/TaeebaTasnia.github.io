@@ -2,8 +2,8 @@ export const personal = {
   name: "Taeeba Tasnia",
   nameFirst: "TAEEBA",
   nameLast: "TASNIA",
-  title: "Software Engineering Intern (AI/ML)",
-  company: "CloudlyAI",
+  title: "Management Trainee – FDE",
+  company: "MGH Group",
   tagline: "I build AI/ML systems — RAG pipelines, LLM orchestration, and data systems that perform in production.",
   bio: "Computer Science & Engineering graduate with hands-on experience building AI/ML and LLM-based systems for telecom and digital media platforms. Skilled in machine learning, RAG and LLM engineering, data analysis, requirement analysis, and stakeholder collaboration.",
   location: "Dhaka, Bangladesh",
@@ -22,9 +22,18 @@ export const stats = [
 
 export const experience = [
   {
+    company: "MGH Group",
+    role: "Management Trainee – FDE",
+    period: "October 2026 – Present",
+    location: "",
+    bullets: [
+      "Working as a Forward Deployed Engineer, building automation and AI solutions with business teams.",
+    ],
+  },
+  {
     company: "CloudlyAI",
     role: "Software Engineering Intern (AI/ML)",
-    period: "March 2026 – Present",
+    period: "March 2026 – September 2026",
     location: "Dhaka, Bangladesh",
     bullets: [
       "Engineered components of CloudlyNet, an AI-driven telecom platform for 4G/5G RAN optimization, implementing its multi-LLM/BYO-LLM architecture and Copilot orchestration, including environment-based model switching, end-to-end orchestration wiring, format and label classifier agents, and response-length and output-format controls",

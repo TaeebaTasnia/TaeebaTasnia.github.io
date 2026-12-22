@@ -1,0 +1,106 @@
+/* ── Card layout ─────────────────────────────────────────────────────── */
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.details {
+  border-left: 1px solid var(--edge);
+  padding: 32px 36px 36px;
+}
+
+/* Left panel. Its height comes from the card, never from the scene inside it. */
+.visual {
+  position: relative;
+  overflow: hidden;
+  min-height: 520px;
+  background: #080808;
+}
+
+/* ── Full-bleed scene ────────────────────────────────────────────────
+   Each scene is drawn on a fixed stage (--w × --h) which is scaled to fit
+   the panel; its background layer fills the panel edge to edge. Panels
+   narrower than 540px switch to a taller, reflowed stage (data-narrow). */
+.root {
+  --w: 640px;
+  --h: 560px;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.root[data-narrow="true"] {
+  --w: 360px;
+  --h: 500px;
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  height: var(--h);
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.root[data-seen="true"] .stage {
+  opacity: 1;
+}
+
+/* ── Fallback: framed screenshot for projects without a scene ────────── */
+.window {
+  position: absolute;
+  inset: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(244, 241, 235, 0.16);
+  background: #0e0e0e;
+}
+
+.window img {
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (max-width: 859.98px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .details {
+    border-left: none;
+    border-top: 1px solid var(--edge);
+    padding: 24px 20px 28px;
+  }
+
+  .visual {
+    min-height: 0;
+    height: 500px;
+  }
+}
+
+@media (max-width: 519.98px) {
+  .visual {
+    height: 490px;
+  }
+}
+
+/* Off screen: freeze every looping animation. */
+.root[data-playing="false"] * {
+  animation-play-state: paused !important;
+}
+
+/* Reduced motion: the still frame is the finished design. */
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .stage {
+    opacity: 1;
+  }
+}

@@ -336,6 +336,35 @@ export default function Research() {
                 A Bilingual Study of Socio-Cultural Bias in Large Language Models through BanglaBBQ and a Post Processing Mitigation Pipeline
               </a>
             </div>
+
+            {/* arXiv link */}
+            <div>
+              <span style={{
+                fontFamily: "JetBrains Mono, monospace",
+                fontSize: "clamp(0.72rem, 0.88vw, 0.82rem)",
+                color: "rgba(244,241,235,0.40)",
+              }}>
+                Also on arXiv —{" "}
+              </span>
+              <a
+                href="https://arxiv.org/pdf/2610.24764v2"
+                style={{
+                  fontFamily: "JetBrains Mono, monospace",
+                  fontSize: "clamp(0.72rem, 0.88vw, 0.82rem)",
+                  color: "#d7ef35",
+                  textDecoration: "underline",
+                  textUnderlineOffset: 3,
+                  opacity: 0.80,
+                  transition: "opacity 0.2s ease",
+                }}
+                onMouseEnter={e => (e.currentTarget.style.opacity = "1")}
+                onMouseLeave={e => (e.currentTarget.style.opacity = "0.80")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                BanglaBBQ: A Bias Benchmark for Question Answering in the Bangladeshi Context
+              </a>
+            </div>
           </div>
 
           {/* Right — stacked zoomable images */}

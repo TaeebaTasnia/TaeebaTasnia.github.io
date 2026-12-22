@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Taeeba Tasnia",
   description:
-    "Portfolio of Taeeba Tasnia — Software Engineering Intern (AI/ML) at CloudlyAI. CSE Graduate from BRAC University. Building RAG systems, LLM pipelines, and production AI.",
+    "Portfolio of Taeeba Tasnia — Management Trainee – FDE at MGH Group. CSE Graduate from BRAC University. Building RAG systems, LLM pipelines, and production AI.",
   keywords: ["AI Engineer", "ML Developer", "RAG", "LLM", "Portfolio", "BRAC University"],
   openGraph: {
     title: "Taeeba Tasnia",
