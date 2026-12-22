@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import HeadlineReveal from "@/components/HeadlineReveal";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 
 const SKILL_GROUPS = [
@@ -221,9 +222,6 @@ export default function Skills() {
         {/* Heading */}
         <div style={{
           marginBottom: "6vh",
-          opacity: visible ? 1 : 0,
-          transform: visible ? "none" : "translateY(16px)",
-          transition: "opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s",
         }}>
           <div style={{
             fontFamily: "JetBrains Mono, monospace",
@@ -233,7 +231,7 @@ export default function Skills() {
             lineHeight: 1.2,
             marginBottom: "0.6rem",
           }}>
-            What I actually work with.
+            <HeadlineReveal parts={[{ text: "What I actually work with." }]} />
           </div>
           <div style={{
             fontFamily: "JetBrains Mono, monospace",
@@ -241,6 +239,9 @@ export default function Skills() {
             color: "rgba(244,241,235,0.45)",
             lineHeight: 1.65,
             maxWidth: "58ch",
+            opacity: visible ? 1 : 0,
+            transform: visible ? "none" : "translateY(16px)",
+            transition: "opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s",
           }}>
             Across product delivery, AI engineering, and backend systems.
           </div>

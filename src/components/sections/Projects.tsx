@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { projects } from "@/lib/data";
+import HeadlineReveal from "@/components/HeadlineReveal";
+import { useCardDeck } from "@/hooks/useCardDeck";
 import SceneFrame from "@/components/project-scenes/SceneFrame";
 import styles from "@/components/project-scenes/scenes.module.css";
 
@@ -11,19 +13,25 @@ function DotGrid({ visible }: { visible: boolean }) {
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    const dpr = window.devicePixelRatio || 1;
-    const W = canvas.offsetWidth, H = canvas.offsetHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    const ctx = canvas.getContext("2d")!;
-    ctx.scale(dpr, dpr);
-    const sp = 22;
-    for (let r = 0; r <= Math.ceil(H / sp) + 1; r++)
-      for (let c = 0; c <= Math.ceil(W / sp) + 1; c++) {
-        const x = c * sp + (r % 2) * (sp / 2), y = r * sp;
-        const alpha = (Math.sin(r * 47 + c * 31) * 0.5 + 0.5) * 0.18 + 0.04;
-        ctx.beginPath(); ctx.arc(x, y, 1.1, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(215,239,53,${alpha})`; ctx.fill();
-      }
+    const draw = () => {
+      const dpr = window.devicePixelRatio || 1;
+      const W = canvas.offsetWidth, H = canvas.offsetHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      const ctx = canvas.getContext("2d")!;
+      ctx.scale(dpr, dpr);
+      const sp = 22;
+      for (let r = 0; r <= Math.ceil(H / sp) + 1; r++)
+        for (let c = 0; c <= Math.ceil(W / sp) + 1; c++) {
+          const x = c * sp + (r % 2) * (sp / 2), y = r * sp;
+          const alpha = (Math.sin(r * 47 + c * 31) * 0.5 + 0.5) * 0.18 + 0.04;
+          ctx.beginPath(); ctx.arc(x, y, 1.1, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(215,239,53,${alpha})`; ctx.fill();
+        }
+    };
+    // Redraws when the section grows (the deck adds height after mount).
+    const resize = new ResizeObserver(draw);
+    resize.observe(canvas);
+    return () => resize.disconnect();
   }, []);
   return <canvas ref={ref} style={{
     position: "absolute", inset: 0, width: "100%", height: "100%",
@@ -227,6 +235,7 @@ function ProjectCard({ project, index, visible }: {
 export default function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
+  const deckRef = useCardDeck<HTMLDivElement>();
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -246,7 +255,7 @@ export default function Projects() {
         color: "#F4F1EB",
         padding: "16vh 5vw 18vh",
         position: "relative",
-        overflow: "hidden",
+        overflow: "clip", // "hidden" would break the sticky cards
       }}
     >
       <DotGrid visible={visible} />
@@ -268,12 +277,7 @@ export default function Projects() {
         </div>
 
         {/* Section heading */}
-        <div style={{
-          marginBottom: "6vh",
-          opacity: visible ? 1 : 0,
-          transform: visible ? "none" : "translateY(16px)",
-          transition: "opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s",
-        }}>
+        <div style={{ marginBottom: "6vh" }}>
           <div style={{
             fontFamily: "JetBrains Mono, monospace",
             fontSize: "clamp(2rem, 4vw, 3.5rem)",
@@ -282,7 +286,7 @@ export default function Projects() {
             lineHeight: 1.15,
             marginBottom: "0.75rem",
           }}>
-            Built for depth, not demos.
+            <HeadlineReveal parts={[{ text: "Built for depth, not demos." }]} />
           </div>
           <div style={{
             fontFamily: "JetBrains Mono, monospace",
@@ -291,15 +295,22 @@ export default function Projects() {
             color: "rgba(244,241,235,0.55)",
             lineHeight: 1.65,
             maxWidth: "62ch",
+            opacity: visible ? 1 : 0,
+            transform: visible ? "none" : "translateY(16px)",
+            transition: "opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s",
           }}>
             From study systems to encrypted platforms, the common thread is building things that actually hold up.
           </div>
         </div>
 
         {/* Project cards */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div ref={deckRef} className={styles.list}>
           {projects.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} visible={visible} />
+            <div key={p.id} className={styles.slot}>
+              <div className={styles.layer}>
+                <ProjectCard project={p} index={i} visible={visible} />
+              </div>
+            </div>
           ))}
         </div>
       </div>

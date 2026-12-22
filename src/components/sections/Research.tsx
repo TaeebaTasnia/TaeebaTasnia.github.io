@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import HeadlineReveal from "@/components/HeadlineReveal";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 
 const TAGS = ["BIAS DETECTION", "LLMS", "NLP", "BENGALI NLP", "FAIRNESS", "BENCHMARKING"];
@@ -221,9 +222,6 @@ export default function Research() {
         {/* Big heading */}
         <div style={{
           marginBottom: "6vh",
-          opacity: visible ? 1 : 0,
-          transform: visible ? "none" : "translateY(16px)",
-          transition: "opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s",
         }}>
           <div style={{
             fontFamily: "JetBrains Mono, monospace",
@@ -233,7 +231,7 @@ export default function Research() {
             lineHeight: 1.2,
             maxWidth: "28ch",
           }}>
-            Undergraduate thesis on bilingual socio-cultural bias in LLMs using BanglaBBQ.
+            <HeadlineReveal parts={[{ text: "Undergraduate thesis on bilingual socio-cultural bias in LLMs using BanglaBBQ." }]} />
           </div>
         </div>
 

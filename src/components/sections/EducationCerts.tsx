@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import HeadlineReveal from "@/components/HeadlineReveal";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 
 const CERTS = [
@@ -312,9 +313,6 @@ export default function EducationCerts() {
         {/* Heading */}
         <div style={{
           marginBottom: "7vh",
-          opacity: visible ? 1 : 0,
-          transform: visible ? "none" : "translateY(16px)",
-          transition: "opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s",
         }}>
           <div style={{
             fontFamily: "JetBrains Mono, monospace",
@@ -323,8 +321,7 @@ export default function EducationCerts() {
             color: "#F4F1EB",
             lineHeight: 1.2,
           }}>
-            Education and{" "}
-            <span style={{ color: "#d7ef35" }}>certifications.</span>
+            <HeadlineReveal parts={[{ text: "Education and" }, { text: "certifications.", color: "#d7ef35" }]} />
           </div>
         </div>
 

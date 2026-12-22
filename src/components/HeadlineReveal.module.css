@@ -1,0 +1,36 @@
+.heading {
+  display: block;
+}
+
+.mask {
+  display: inline-block;
+}
+
+.word {
+  display: inline-block;
+}
+
+/* The clip reaches a little past the line box so descenders are not cut. */
+.heading[data-reveal] .mask {
+  clip-path: inset(-0.15em -0.1em -0.25em -0.1em);
+}
+
+.heading[data-reveal="armed"] .word {
+  transform: translateY(140%);
+}
+
+.heading[data-reveal="play"] .word {
+  animation: rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) var(--delay, 0ms) both;
+}
+
+@keyframes rise {
+  from { transform: translateY(140%); }
+  to   { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heading .word {
+    transform: none !important;
+    animation: none !important;
+  }
+}

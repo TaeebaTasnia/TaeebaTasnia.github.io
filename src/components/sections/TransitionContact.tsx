@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import HeadlineReveal from "@/components/HeadlineReveal";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -17,8 +18,7 @@ function StaticHeadline() {
       letterSpacing: "-0.01em",
       marginBottom: "8vh",
     }}>
-      <span style={{ color: "#F4F1EB" }}>I start </span>
-      <span style={{ color: "#d7ef35" }}>conversations.</span>
+      <HeadlineReveal parts={[{ text: "I start", color: "#F4F1EB" }, { text: "conversations.", color: "#d7ef35" }]} />
     </div>
   );
 }
@@ -167,9 +167,7 @@ function ShoktikonnaPart() {
         06 — Beyond the Work
       </div>
 
-      <div style={{ opacity: visible ? 1 : 0, transition: "opacity 0.3s ease 0.2s" }}>
-        <StaticHeadline />
-      </div>
+      <StaticHeadline />
 
       <div style={{
         display: "grid", gridTemplateColumns: isMobile ? "minmax(0, 1fr)" : "1fr 1.5fr",
